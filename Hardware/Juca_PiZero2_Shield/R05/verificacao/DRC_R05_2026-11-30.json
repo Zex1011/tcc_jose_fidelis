@@ -1,0 +1,130 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-30T19:50:54-0300",
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "9.0.8",
+    "schematic_parity": [],
+    "source": "Juca_PiZero2_Shield_R05.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Violação do isolamento da borda da placa (board setup constraints edge isolamento 0,5080 mm; atual 0,0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento no Edge.Cuts",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 60.0
+                    },
+                    "uuid": "528660f5-31ef-4422-a5bb-42d8f314621a"
+                },
+                {
+                    "description": "Via [<no net>] no F.Cu - B.Cu",
+                    "pos": {
+                        "x": 148.0,
+                        "y": 60.0
+                    },
+                    "uuid": "5f6d589d-1954-47a5-82cd-3cdab3a70eb2"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Violação do isolamento da borda da placa (board setup constraints edge isolamento 0,5080 mm; atual 0,0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento no Edge.Cuts",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 148.0
+                    },
+                    "uuid": "a0130945-182f-40b0-a5b3-8c5f0148d921"
+                },
+                {
+                    "description": "Via [<no net>] no F.Cu - B.Cu",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 148.0
+                    },
+                    "uuid": "676ffa2d-4922-4a5d-92a1-05c686de3584"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Violação do isolamento da borda da placa (board setup constraints edge isolamento 0,5080 mm; atual 0,0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento no Edge.Cuts",
+                    "pos": {
+                        "x": 148.0,
+                        "y": 60.0
+                    },
+                    "uuid": "975c0160-472f-45a6-a2d5-36f9e99d73e6"
+                },
+                {
+                    "description": "Via [<no net>] no F.Cu - B.Cu",
+                    "pos": {
+                        "x": 148.0,
+                        "y": 148.0
+                    },
+                    "uuid": "8507dd30-7bec-4497-96ba-837a33327b75"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Violação do isolamento da borda da placa (board setup constraints edge isolamento 0,5080 mm; atual 0,0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento no Edge.Cuts",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 60.0
+                    },
+                    "uuid": "528660f5-31ef-4422-a5bb-42d8f314621a"
+                },
+                {
+                    "description": "Via [<no net>] no F.Cu - B.Cu",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 60.0
+                    },
+                    "uuid": "bbb48259-e3e1-4bec-8226-eb885259c5b6"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Violação do isolamento da borda da placa (board setup constraints edge isolamento 0,5080 mm; atual 0,5000 mm)",
+            "items": [
+                {
+                    "description": "Segmento no Edge.Cuts",
+                    "pos": {
+                        "x": 148.0,
+                        "y": 148.0
+                    },
+                    "uuid": "83ab2501-6728-4536-a200-cffda6711546"
+                },
+                {
+                    "description": "Via [GND] no F.Cu - B.Cu",
+                    "pos": {
+                        "x": 106.5,
+                        "y": 146.5
+                    },
+                    "uuid": "9627bbd0-99c8-4b7e-9d70-6bd49447e3a7"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        }
+    ]
+}

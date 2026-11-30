@@ -23,6 +23,9 @@ __pycache__/
 Thumbs.db
 .DS_Store
 
+# Copia local da plataforma Juca; fora do versionamento por enquanto.
+/Juca-main/
+
 # Registros locais de conversa e configuracao de agentes.
 .codex/
 .agents/

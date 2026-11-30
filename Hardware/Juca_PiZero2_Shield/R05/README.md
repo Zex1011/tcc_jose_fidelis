@@ -1,6 +1,16 @@
 # Shield Juca / Raspberry Pi Zero 2 W — R05
 
-**Estado: CAD roteado e verificado; preparação CAM e montagem física pendentes.** A R05 corrige a orientação de montagem do Raspberry e substitui os seletores SMD da R04 por jumpers PTH com capinha removível. O contorno da shield permanece em **48 × 88 mm**, com duas faces de cobre e espessura prevista de 1,6 mm.
+**Estado: CAD com acréscimos para preparação CNC; revisão das folgas de borda e atualização das exportações pendentes.** A R05 corrige a orientação de montagem do Raspberry e substitui os seletores SMD da R04 por jumpers PTH com capinha removível. O contorno da shield permanece em **48 × 88 mm**, com duas faces de cobre e espessura prevista de 1,6 mm.
+
+## Atualização do layout em 30/11/2026
+
+O CAD recebeu uma zona GND nas duas faces e onze vias de ilha de 2 mm e furo de 1 mm: sete ligadas ao GND e quatro sem rede nos cantos do contorno. Os elementos preexistentes foram preservados, incluindo pinagem, componentes, contorno e 185 segmentos de trilha. O total passou de 41 para **52 vias** e de 132 para **143 furos**.
+
+O [DRC desta atualização](verificacao/DRC_R05_2026-11-30.json) registra **cinco violações de afastamento cobre–borda**, nenhuma conexão pendente e nenhuma divergência com o esquemático. Quatro violações correspondem às vias sem rede centradas nos cantos do contorno; a quinta corresponde à via GND em X = 106,5 mm e Y = 146,5 mm, com folga de 0,500 mm para uma regra de 0,508 mm. O layout foi preservado para revisão da preparação de máquina.
+
+**Os Gerbers, o Excellon, as prévias e os demais relatórios ainda correspondem ao estado de 23/11/2026 e não incluem estes acréscimos.** As contagens e os resultados de verificação apresentados nas seções seguintes documentam esse estado anterior. Atualizar e conferir essas saídas após a revisão do CAD, antes de utilizá-las na fabricação.
+
+## Configuração e verificação de referência de 23/11/2026
 
 Abra o [projeto KiCad](Juca_PiZero2_Shield_R05.kicad_pro), o [esquemático](Juca_PiZero2_Shield_R05.kicad_sch) ou a [PCB](Juca_PiZero2_Shield_R05.kicad_pcb). Os fontes desta revisão são trabalhados com **KiCad 9.0.8**. As bibliotecas locais devem acompanhar os arquivos; suas tabelas usam `${KIPRJMOD}`.
 

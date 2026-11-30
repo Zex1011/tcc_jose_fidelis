@@ -1,11 +1,12 @@
 # Roteiro da fundamentação teórica
 
-**Data:** 9 de outubro de 2026.  
-**Situação:** roteiro de organização do conteúdo; a redação está no rascunho e no capítulo 2 em LaTeX.
+**Data:** 9 de outubro de 2026; atualizado em 30 de novembro de 2026.
+
+**Situação:** roteiro de organização do conteúdo; a redação está no rascunho e no capítulo 2 em LaTeX, incluindo a apresentação da plataforma Juca e do módulo de expansão.
 
 **Trabalho:** Sistema de seguimento de pessoas com visão computacional embarcada no Raspberry Pi Zero 2 W.
 
-**Recorte da fundamentação:** tópicos **1 a 4**. Seleção e acompanhamento, robótica móvel e avaliação pertencem à metodologia e ao desenvolvimento. As referências a outros trabalhos são distribuídas nos assuntos pertinentes, sem uma seção autônoma de trabalhos relacionados nesta etapa. Os tópicos adicionais abaixo servem como planejamento das demais partes do TCC. A redação está em [FUNDAMENTACAO_TEORICA_RASCUNHO.md](FUNDAMENTACAO_TEORICA_RASCUNHO.md) e no [capítulo 2 em LaTeX](../doc_latex/tex/cap2.tex).
+**Recorte da fundamentação:** tópicos **1 a 4**, acrescidos de uma seção breve sobre a **plataforma Juca e seu módulo de expansão**. Essa seção apresenta a eletrônica da plataforma, as interfaces disponíveis e o papel da expansão na integração com o Raspberry; pinagem selecionada, montagem e protocolo de mensagens ficam para a metodologia e o desenvolvimento. Seleção e acompanhamento, controle do robô e avaliação também pertencem a essas partes posteriores. As referências a outros trabalhos são distribuídas nos assuntos pertinentes, sem uma seção autônoma de trabalhos relacionados nesta etapa. Os tópicos adicionais numerados abaixo servem como planejamento das demais partes do TCC, sem corresponder à numeração das seções já redigidas. A redação está em [FUNDAMENTACAO_TEORICA_RASCUNHO.md](FUNDAMENTACAO_TEORICA_RASCUNHO.md) e no [capítulo 2 em LaTeX](../doc_latex/tex/cap2.tex).
 
 ## Direção proposta
 
@@ -155,7 +156,7 @@ Proposta de recorte:
 
 - Um pequeno conjunto de trabalhos sobre seguimento visual de pessoas em robôs móveis.
 - Estudos de detecção em hardware com recursos limitados.
-- A plataforma Juca, se a publicação existente na bibliografia for pertinente à plataforma efetivamente utilizada.
+- A plataforma Juca, apresentada na fundamentação com base no artigo de Pinto, Starke e Vitor (2025) e no [repositório do projeto](https://github.com/MatheusPinto/Juca), com foco na interface para módulos de expansão.
 - Comparação por hardware, sensor, detector, estratégia de acompanhamento, controle, métricas e limitações.
 
 **Profundidade:** começar com três a cinco trabalhos próximos e ampliar apenas se necessário. Ainda não foi realizada nesta etapa uma revisão bibliográfica desses trabalhos; não há conclusões comparativas prontas. Essa discussão pode encerrar a fundamentação ou formar uma seção própria, conforme orientação acadêmica.
@@ -176,10 +177,11 @@ Figuras candidatas: filtro sobre uma imagem pequena; entrada/saída de uma CNN; 
 | --- | --- | --- |
 | O que são convolução, detecção e inferência | Modelo, versão, exportação e resolução escolhidos | Qualidade e custo das configurações avaliadas |
 | O que é um runtime e por que há restrições de recursos | Raspberry, câmera, sistema, bibliotecas e integração | Memória, tempos e frequência medidos |
+| Papel da placa Juca e de sua interface de expansão | Placa adaptadora, pinos selecionados, alimentação, montagem e protocolo de mensagens | Verificações da integração e comunicação |
 | Princípios de associação e controle visual | Algoritmo, estados, ganhos e limites adotados | Centralização, perdas, trocas e comportamento do robô |
 | Definição e interpretação das métricas | Protocolo experimental e obtenção das referências | Tabelas, gráficos e discussão das limitações |
 
-O capítulo 2 em LaTeX contém a fundamentação de imagens digitais, CNN, detecção/YOLO e inferência embarcada, integrada em 26/10/2026.
+O capítulo 2 em LaTeX contém a fundamentação de imagens digitais, CNN, detecção/YOLO e inferência embarcada, integrada em 26/10/2026, e a seção sobre a plataforma Juca e o módulo de expansão, acrescentada em 30/11/2026 com as respectivas referências.
 
 ## Pendências de redação e desenvolvimento
 

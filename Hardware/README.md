@@ -7,7 +7,9 @@ Esta pasta reúne os projetos eletrônicos e os registros de integração físic
 | Raspberry Pi Zero 2 W | Captura, detecção de pessoas e cálculo dos comandos | Integração descrita na documentação do software |
 | Câmera CSI, sensor identificado como OV5647 | Aquisição de imagens diretamente no Pi | [Roteiro de câmera e testes](../followbot_mvp_audited/followbot_mvp_audited/INSTALL_TEST.md) |
 | Shield Juca / Pi Zero 2 W | Sinais selecionáveis, alimentação e suporte mecânico | [Guia da placa R05](Juca_PiZero2_Shield/README.md) |
-| Placa Juca / ESP32 e carrinho | Recepção dos comandos e acionamento existente dos motores | Esquema completo e revisão da Juca ainda não incorporados |
+| Robô Juca, com placa de controle ESP32-S3 | Recepção dos comandos e acionamento existente dos motores | [Repositório da plataforma Juca](https://github.com/MatheusPinto/Juca); cópia local de consulta em `Juca-main/`, fora do Git deste TCC |
+
+A placa Juca pertence ao projeto de origem da plataforma. A shield Juca/Pi Zero 2 W é a placa adaptadora desta integração, conectada à interface de expansão da Juca. A documentação de origem agora está disponível para consulta; a correspondência da revisão eletrônica com a unidade física utilizada ainda deve ser conferida na montagem.
 
 ## Organização das revisões
 

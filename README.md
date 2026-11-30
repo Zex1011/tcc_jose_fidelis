@@ -4,12 +4,14 @@
 
 Engenharia Eletrônica · IFSC, campus Florianópolis · Orientador: Matheus Leitzke Pinto · Defesa prevista: 2026.
 
+O sistema FollowBot acrescenta visão computacional ao **robô Juca**, plataforma móvel baseada na placa educacional [Juca](https://github.com/MatheusPinto/Juca). O Raspberry Pi Zero 2 W executa a percepção e calcula referências de velocidade; o ESP32-S3 da Juca controla o movimento. A conexão será feita pela interface de expansão da Juca e pela placa adaptadora Juca/Pi Zero 2 W deste TCC.
+
 ## Onde trabalhar
 
 | Parte do projeto | Entrada |
 |---|---|
 | Software FollowBot, instalação e testes | [README do software](followbot_mvp_audited/followbot_mvp_audited/README.md) |
-| Hardware e conexão Raspberry–carrinho | [Hardware](Hardware/README.md) |
+| Hardware e conexão Raspberry–Juca | [Hardware](Hardware/README.md) |
 | Texto do TCC em LaTeX | [Documento principal](Documentacao/Doc/doc_latex/monografia.tex) |
 | Blocos de escrita e rascunhos | [Pasta de escrita](Documentacao/Doc/blocos_de_escrita/) |
 | Diagramas de software e estados previstos | [Guia dos diagramas](Documentacao/diagramas/software_rpi/README.md) |

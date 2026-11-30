@@ -19,7 +19,7 @@
 Perfil de debug visual disponível: `webcam_ultralytics_debug`.
 
 
-Protótipo modular de carrinho seguidor de pessoas.
+Protótipo modular de seguimento de pessoas para o **robô Juca**, plataforma móvel baseada na [placa Juca](https://github.com/MatheusPinto/Juca). O Raspberry Pi Zero 2 W executa a visão computacional e calcula referências de velocidade para o ESP32-S3 da Juca, conectado por sua interface de expansão. A integração física e o caminho de comunicação adotado devem seguir o estado de validação descrito nos guias do projeto.
 
 A implementação segue deliberadamente um pipeline **sequencial e síncrono**:
 

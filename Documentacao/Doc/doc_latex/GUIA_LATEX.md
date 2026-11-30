@@ -11,6 +11,14 @@ As 26 fontes do rascunho foram cadastradas em BibTeX, com datas de acesso e meta
 
 O cadastro de siglas foi ampliado para RGB, BGR, JPEG, CNN, ReLU, IoU, NMS, ONNX, CPU, SIMD, CSI-2 e LPDDR2. Produtos e bibliotecas, como NCNN, continuam escritos como nomes próprios.
 
+## Plataforma Juca integrada em 30/11/2026
+
+A introdução identifica a plataforma móvel baseada na placa Juca, chamada de **robô Juca** no texto. O capítulo 2 agora tem uma quinta seção, **Plataforma Juca e módulo de expansão**, com rótulo `sec:juca-expansao`: apresenta a placa, sua modularidade, os conectores J5/J11 e o papel da UART na ligação com o Raspberry. A pinagem escolhida, a montagem da adaptadora e o protocolo da aplicação ficam para a metodologia e o desenvolvimento.
+
+A referência `pinto2025juca`, já cadastrada, passou a ser citada e recebeu DOI. Foram acrescentadas `juca-repositorio` e `espressif-uart`, totalizando 31 registros no BibTeX. O repositório de origem é [MatheusPinto/Juca](https://github.com/MatheusPinto/Juca); `Juca-main/` é a cópia local de consulta e permanece fora do Git deste TCC. As siglas GPIO, I2C e UART foram incluídas em `tex/siglas.tex`. O rascunho e o roteiro de escrita acompanham esse acréscimo.
+
+A compilação de 30/11/2026 gerou 44 páginas, com a seção 2.5 nas páginas numeradas 30 e 31 (páginas 31 e 32 do arquivo PDF). A introdução, a lista de siglas, o sumário, a nova seção e as referências acrescentadas foram conferidos visualmente. Não há citações ou referências internas indefinidas nem avisos de texto excedendo as margens; permanecem os avisos de compatibilidade dos pacotes do modelo.
+
 ## Edição e prévia no VS Code
 
 Abra a pasta `C:\Zeral\TCC\tcc_jose_fidelis` no VS Code para carregar a configuração de `.vscode/settings.json`.

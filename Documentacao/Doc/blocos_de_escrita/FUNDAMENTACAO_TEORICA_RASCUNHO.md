@@ -1,13 +1,14 @@
-# Fundamentação teórica sobre visão computacional e inferência embarcada
+# Fundamentação teórica sobre visão computacional, inferência embarcada e plataforma Juca
 
-**Versão para discussão — 9 de outubro de 2026**  
+**Versão para discussão — 9 de outubro de 2026; atualização sobre Juca em 30 de novembro de 2026**
+
 **TCC de José Henrique Schmitt Fidelis**
 
-> Integrado ao [capítulo 2 em LaTeX](../doc_latex/tex/cap2.tex) em 26/10/2026, com citações em [referencias.bib](../doc_latex/referencias.bib). O corpo deste rascunho e suas notas de revisão foram preservados; a versão diagramada está no [PDF do TCC](../doc_latex/monografia.pdf).
+> Integrado ao [capítulo 2 em LaTeX](../doc_latex/tex/cap2.tex) em 26/10/2026, com citações em [referencias.bib](../doc_latex/referencias.bib). Em 30/11/2026, foi acrescentada a seção sobre a plataforma Juca e o módulo de expansão, também incorporada ao LaTeX. A versão diagramada está no [PDF do TCC](../doc_latex/monografia.pdf).
 
-Este texto apresenta os fundamentos necessários para compreender a detecção de pessoas por redes neurais executadas em um sistema embarcado. A exposição parte da representação digital das imagens, introduz o funcionamento das redes convolucionais, apresenta a detecção de objetos com YOLO e discute a execução de modelos em hardware com recursos limitados. As escolhas de implementação, o acompanhamento do alvo, o controle da plataforma e os procedimentos experimentais serão tratados posteriormente, na metodologia e no desenvolvimento.
+Este texto apresenta os fundamentos necessários para compreender a detecção de pessoas por redes neurais executadas em um sistema embarcado. A exposição parte da representação digital das imagens, introduz o funcionamento das redes convolucionais, apresenta a detecção de objetos com YOLO e discute a execução de modelos em hardware com recursos limitados. Por fim, apresenta a plataforma Juca e sua interface para módulos de expansão, que permite conectar o computador responsável pela visão ao controle do robô. As escolhas de implementação, o acompanhamento do alvo, o controle da plataforma e os procedimentos experimentais serão tratados posteriormente, na metodologia e no desenvolvimento.
 
-As citações possuem links para as fontes e correspondem às referências reunidas ao final. Os exemplos numéricos são didáticos e não representam resultados medidos no projeto. A numeração das seções é provisória, para revisão antes da integração ao documento institucional.
+As citações possuem links para as fontes e correspondem às referências reunidas ao final. Os exemplos numéricos são didáticos e não representam resultados medidos no projeto. A numeração das seções neste rascunho é local; no documento institucional, elas integram o capítulo 2.
 
 ## 1 Imagens digitais e visão computacional
 
@@ -181,14 +182,31 @@ O Raspberry Pi Zero 2 W é um computador de placa única que utiliza processador
 
 O tempo e a memória necessários dependem da combinação de rede, representação dos dados, runtime e plataforma. Resultados de outro processador não estabelecem o desempenho deste dispositivo; a análise precisa considerar a execução concreta do conjunto ([Sze et al., 2017, seções V e VIII][sze]).
 
-A fundamentação apresentada permite compreender essa combinação sem antecipar os resultados do projeto. A metodologia poderá especificar o modelo e a configuração adotados, e o desenvolvimento mostrará como aquisição, pré-processamento e inferência foram integrados no Raspberry.
+A fundamentação permite compreender essa combinação sem antecipar os resultados do projeto. A metodologia poderá especificar o modelo e a configuração adotados. O desenvolvimento mostrará a integração da aquisição de imagens, do pré-processamento e da inferência no Raspberry.
+
+## 5 Plataforma Juca e módulo de expansão
+
+A Juca é uma placa embarcada desenvolvida para aplicações educacionais de robótica móvel, com suporte a robôs de tração diferencial e arquitetura que permite acrescentar módulos ao hardware ([Pinto; Starke; Vitor, 2025][pinto2025juca]). O projeto eletrônico utiliza um módulo ESP32-S3-WROOM-1, baseado no microcontrolador ESP32-S3, e reúne circuitos para acionamento dos motores e conexão de sensores. A placa constitui, portanto, a eletrônica de controle da plataforma móvel; o robô completo também compreende o chassi, os motores, as rodas e os demais elementos da montagem ([Pinto, s.d.][juca-repositorio]).
+
+A expansão permite acrescentar recursos à plataforma por meio de uma placa adicional, de modo semelhante ao conceito de *shield*. É útil distinguir a interface de expansão, disponibilizada na placa Juca, do módulo conectado a ela: a primeira fornece os pontos de interligação elétrica, enquanto o segundo acrescenta os recursos necessários à aplicação. Essa organização modular está entre as características do projeto Juca ([Pinto; Starke; Vitor, 2025][pinto2025juca]; [Pinto, s.d.][juca-repositorio]).
+
+No projeto eletrônico consultado, o conector J5 reúne sinais de entrada e saída de uso geral, denominados GPIO (*General Purpose Input/Output*), os sinais SDA e SCL do barramento I2C (*Inter-Integrated Circuit*) e os sinais TXD0 e RXD0 da interface UART (*Universal Asynchronous Receiver/Transmitter*). O barramento I2C também atende ao sensor inercial da própria Juca, de modo que sua presença na expansão não representa um recurso de uso exclusivo do módulo adicional. O conector J11 reúne as linhas de bateria, 5 V, 3,3 V e terra, separando os pontos de alimentação do grupo de sinais. Esses recursos são identificados na documentação e nos arquivos de hardware do repositório da plataforma ([Pinto, s.d.][juca-repositorio]).
+
+A UART é uma interface de comunicação serial assíncrona, que permite transmitir e receber dados sem uma linha de relógio compartilhada. Os periféricos precisam ser configurados com parâmetros compatíveis, como taxa de transmissão, quantidade de bits de dados, paridade e bits de parada. Os sinais de transmissão e recepção constituem o caminho para a troca dos dados entre os dispositivos; a definição do significado das mensagens cabe ao protocolo adotado pela aplicação ([Espressif Systems, s.d.][espressif-uart]).
+
+Na unidade Juca utilizada neste trabalho, o ESP32-S3 já possui firmware com micro-ROS instalado. A integração prevista utilizará esse firmware para receber as referências de velocidade enviadas pelo Raspberry Pi por meio da ligação serial.
+
+Neste trabalho, a expansão será empregada para conectar o Raspberry Pi Zero 2 W à placa Juca por comunicação serial. O Raspberry executará a aquisição de imagens, a inferência e o cálculo das referências de velocidade, enquanto o ESP32-S3 da Juca executará o controle de movimento. Assim, o módulo de expansão acrescentará a capacidade de percepção visual à plataforma existente. A placa adaptadora Juca/Pi Zero 2 W desenvolvida neste TCC fará a interligação entre os dois dispositivos e constitui uma parte específica desta integração.
+
+A descrição dos pinos selecionados, das conexões de alimentação, da montagem e do protocolo de mensagens será apresentada na metodologia e no desenvolvimento. A presente seção delimita o papel da expansão na arquitetura do sistema, sem pressupor que a interligação elétrica, por si só, garanta a comunicação ou o desempenho do seguimento.
 
 ## Referências
 
-As letras após “s.d.” distinguem documentos de um mesmo autor institucional sem data de publicação claramente indicada. As páginas de documentação são fontes técnicas dos respectivos projetos; os artigos e livros fundamentam os conceitos gerais. As fontes eletrônicas foram consultadas em **9 de outubro de 2026**. A formatação final será ajustada ao padrão bibliográfico do modelo institucional.
+As letras após “s.d.” distinguem documentos de um mesmo autor institucional sem data de publicação claramente indicada. As páginas de documentação são fontes técnicas dos respectivos projetos; os artigos e livros fundamentam os conceitos gerais. As fontes eletrônicas dos quatro primeiros temas foram consultadas em **9 de outubro de 2026**; as fontes da seção sobre Juca e UART foram consultadas em **30 de novembro de 2026**. As citações do capítulo LaTeX usam os registros de `referencias.bib` e o padrão bibliográfico do modelo institucional.
 
 - **ARM.** *Neon*. Documentação técnica, s.d. [Apresentação da tecnologia][arm-neon].
 - **DUMOULIN, Vincent; VISIN, Francesco.** *A guide to convolution arithmetic for deep learning*. 2016. arXiv:1603.07285. Versão 2 revisada em 2018. Seções 1.1 e 2.4. [DOI e registro](https://doi.org/10.48550/arXiv.1603.07285); [texto da versão consultada][dumoulin].
+- **ESPRESSIF SYSTEMS.** *Universal Asynchronous Receiver/Transmitter (UART)*. ESP-IDF Programming Guide: ESP32-S3, s.d. Acesso em: 30 nov. 2026. [Documentação técnica][espressif-uart].
 - **GOODFELLOW, Ian; BENGIO, Yoshua; COURVILLE, Aaron.** *Deep Learning*. Cambridge, MA: MIT Press, 2016. Seção 5.2, p. 108–110. [Livro dos autores](https://www.deeplearningbook.org/); [capítulo consultado][goodfellow].
 - **HOWARD, Andrew G. et al.** *MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications*. 2017. arXiv:1704.04861. Seções 3.2 e 3.3. [DOI](https://doi.org/10.48550/arXiv.1704.04861); [texto][mobilenets].
 - **JACOB, Benoit et al.** *Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference*. In: IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2018. p. 2704–2713. [Publicação][jacob]; [preprint disponibilizado em 2017](https://arxiv.org/pdf/1712.05877).
@@ -199,6 +217,8 @@ As letras após “s.d.” distinguem documentos de um mesmo autor institucional
 - **ONNX.** *ONNX Concepts*. Documentação técnica, s.d. Seções sobre grafos, inicializadores, tipos e versões de operadores. [Documento][onnx].
 - **OPENCV.** *Geometric Image Transformations*. Documentação técnica, s.d. Seções sobre interpolação e redimensionamento. [Documento][opencv-transform].
 - **PASCAL VOC.** *The PASCAL Visual Object Classes Challenge 2010*. 2010. Definições das tarefas de classificação, detecção e segmentação. [Página oficial][pascal].
+- **PINTO, Matheus Leitzke; STARKE, Renan Augusto; VITOR, Adriano.** *Juca, An Embedded Mobile Robotics Board for Education*. In: 2025 Brazilian Symposium on Robotics (SBR) and 2025 Workshop on Robotics in Education (WRE). IEEE, 2025. p. 460–465. DOI: 10.1109/SBR/WRE66973.2025.11249567. Acesso em: 30 nov. 2026. [Publicação][pinto2025juca].
+- **PINTO, Matheus Leitzke.** *Juca: repositório de hardware, firmware e documentação*. GitHub, s.d. Documentação do projeto eletrônico e arquivos KiCad em `hardware/electronics`. Acesso em: 30 nov. 2026. [Repositório][juca-repositorio].
 - **RASPBERRY PI LTD.** *Raspberry Pi Zero 2 W*. Product brief. Abr. 2024. p. 2–3. [Documento do fabricante][raspberry].
 - **REDMON, Joseph; DIVVALA, Santosh; GIRSHICK, Ross; FARHADI, Ali.** You Only Look Once: Unified, Real-Time Object Detection. In: IEEE Conference on Computer Vision and Pattern Recognition, 2016. p. 779–788. DOI: 10.1109/CVPR.2016.91. [Artigo][yolo-original].
 - **REZATOFIGHI, Hamid; TSOI, Nathan; GWAK, JunYoung; SADEGHIAN, Amir; REID, Ian; SAVARESE, Silvio.** *Generalized Intersection over Union: A Metric and A Loss for Bounding Box Regression*. In: IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2019. Seção 3. [Versão dos autores][iou].
@@ -218,12 +238,12 @@ As letras após “s.d.” distinguem documentos de um mesmo autor institucional
 
 Estas notas orientam a revisão do rascunho e não integram a redação final do capítulo.
 
-- O recorte foi limitado aos quatro temas acordados. Seleção e acompanhamento, robótica móvel, avaliação experimental e desenvolvimento ficarão para as partes correspondentes do TCC. As referências pertinentes estão distribuídas no texto.
+- O recorte compreende os quatro temas de visão e inferência embarcada, acrescidos de uma apresentação breve da plataforma Juca e de sua interface de expansão em 30/11/2026. Seleção e acompanhamento, controle da plataforma, avaliação experimental e detalhes da integração ficarão para a metodologia e o desenvolvimento. As referências pertinentes estão distribuídas no texto.
 - Ainda precisamos decidir quanto detalhamento específico de YOLO26 ficará na fundamentação. O projeto já contém configuração para YOLO26n, mas sua execução embarcada e a escolha definitiva não foram estabelecidas pelos testes anteriores.
 - O preprint de YOLO26 e a documentação técnica consultada diferem sobre qual caminho de detecção é o padrão. O texto evita fixar um padrão e registra somente a disponibilidade de caminhos com e sem NMS. Na metodologia, será necessário identificar versão do software e configuração exportada.
 - A descrição de recursos do NCNN não afirma que todos estão habilitados no Raspberry. Quantização foi apresentada como conceito, não como otimização já implementada no projeto.
 - Figuras autorais podem melhorar a próxima versão: organização RGB, filtro percorrendo uma matriz, caixa com coordenadas e separação entre pesos e ativações na memória.
-- Para migrar ao LaTeX, converter as referências aprovadas em registros bibliográficos, revisar siglas e transformar as expressões em equações numeradas quando forem referenciadas. Nenhum arquivo do capítulo LaTeX foi alterado nesta etapa.
+- O conteúdo já foi integrado ao capítulo LaTeX, com referências em `referencias.bib` e siglas cadastradas no modelo. Nas próximas revisões, manter o texto e as referências deste rascunho coerentes com o capítulo institucional.
 
 [stanford-imagens]: https://cs231n.github.io/classification/
 [arm-neon]: https://www.arm.com/technologies/neon
@@ -252,3 +272,6 @@ Estas notas orientam a revisão do rascunho e não integram a redação final do
 [mobilenets]: https://arxiv.org/pdf/1704.04861
 [jacob]: https://openaccess.thecvf.com/content_cvpr_2018/papers/Jacob_Quantization_and_Training_CVPR_2018_paper.pdf
 [raspberry]: https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-product-brief.pdf
+[pinto2025juca]: https://doi.org/10.1109/SBR/WRE66973.2025.11249567
+[juca-repositorio]: https://github.com/MatheusPinto/Juca
+[espressif-uart]: https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/uart.html

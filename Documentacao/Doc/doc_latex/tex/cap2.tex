@@ -3,7 +3,7 @@
 \chapter{Fundamentação Teórica}
 \label{cap:fundamentacao}
 
-Este texto apresenta os fundamentos necessários para compreender a detecção de pessoas por redes neurais executadas em um sistema embarcado. A exposição parte da representação digital das imagens, introduz o funcionamento das redes convolucionais, apresenta a detecção de objetos com \gls{yolo} e discute a execução de modelos em hardware com recursos limitados. As escolhas de implementação, o acompanhamento do alvo, o controle da plataforma e os procedimentos experimentais serão tratados posteriormente, na metodologia e no desenvolvimento.
+Este texto apresenta os fundamentos necessários para compreender a detecção de pessoas por redes neurais executadas em um sistema embarcado. A exposição parte da representação digital das imagens, introduz o funcionamento das redes convolucionais, apresenta a detecção de objetos com \gls{yolo} e discute a execução de modelos em hardware com recursos limitados. Por fim, apresenta a plataforma Juca e sua interface para módulos de expansão, que permite conectar o computador responsável pela visão ao controle do robô. As escolhas de implementação, o acompanhamento do alvo, o controle da plataforma e os procedimentos experimentais serão tratados posteriormente, na metodologia e no desenvolvimento.
 
 Os exemplos numéricos apresentados neste capítulo são didáticos e não representam resultados medidos no projeto.
 
@@ -213,3 +213,20 @@ O Raspberry Pi Zero 2 W é um computador de placa única que utiliza processador
 O tempo e a memória necessários dependem da combinação de rede, representação dos dados, runtime e plataforma. Resultados de outro processador não estabelecem o desempenho deste dispositivo; a análise precisa considerar a execução concreta do conjunto \cite[seções V e VIII]{sze}.
 
 A fundamentação permite compreender essa combinação sem antecipar os resultados do projeto. A metodologia poderá especificar o modelo e a configuração adotados. O desenvolvimento mostrará a integração da aquisição de imagens, do pré-processamento e da inferência no Raspberry.
+
+\section{Plataforma Juca e módulo de expansão}
+\label{sec:juca-expansao}
+
+A Juca é uma placa embarcada desenvolvida para aplicações educacionais de robótica móvel, com suporte a robôs de tração diferencial e arquitetura que permite acrescentar módulos ao hardware \cite{pinto2025juca}. O projeto eletrônico utiliza um módulo ESP32-S3-WROOM-1, baseado no microcontrolador ESP32-S3, e reúne circuitos para acionamento dos motores e conexão de sensores. A placa constitui, portanto, a eletrônica de controle da plataforma móvel; o robô completo também compreende o chassi, os motores, as rodas e os demais elementos da montagem \cite{juca-repositorio}.
+
+A expansão permite acrescentar recursos à plataforma por meio de uma placa adicional, de modo semelhante ao conceito de \textit{shield}. É útil distinguir a interface de expansão, disponibilizada na placa Juca, do módulo conectado a ela: a primeira fornece os pontos de interligação elétrica, enquanto o segundo acrescenta os recursos necessários à aplicação. Essa organização modular está entre as características do projeto Juca \cite{pinto2025juca,juca-repositorio}.
+
+No projeto eletrônico consultado, o conector J5 reúne sinais de entrada e saída de uso geral, denominados \gls{gpio}, os sinais SDA e SCL do barramento \gls{i2c} e os sinais TXD0 e RXD0 da interface \gls{uart}. O barramento I2C também atende ao sensor inercial da própria Juca, de modo que sua presença na expansão não representa um recurso de uso exclusivo do módulo adicional. O conector J11 reúne as linhas de bateria, 5 V, 3,3 V e terra, separando os pontos de alimentação do grupo de sinais. Esses recursos são identificados na documentação e nos arquivos de hardware do repositório da plataforma \cite{juca-repositorio}.
+
+A UART é uma interface de comunicação serial assíncrona, que permite transmitir e receber dados sem uma linha de relógio compartilhada. Os periféricos precisam ser configurados com parâmetros compatíveis, como taxa de transmissão, quantidade de bits de dados, paridade e bits de parada. Os sinais de transmissão e recepção constituem o caminho para a troca dos dados entre os dispositivos; a definição do significado das mensagens cabe ao protocolo adotado pela aplicação \cite{espressif-uart}.
+
+Na unidade Juca utilizada neste trabalho, o ESP32-S3 já possui firmware com micro-ROS instalado. A integração prevista utilizará esse firmware para receber as referências de velocidade enviadas pelo Raspberry Pi por meio da ligação serial.
+
+Neste trabalho, a expansão será empregada para conectar o Raspberry Pi Zero 2 W à placa Juca por comunicação serial. O Raspberry executará a aquisição de imagens, a inferência e o cálculo das referências de velocidade, enquanto o ESP32-S3 da Juca executará o controle de movimento. Assim, o módulo de expansão acrescentará a capacidade de percepção visual à plataforma existente. A placa adaptadora Juca/Pi Zero 2 W desenvolvida neste TCC fará a interligação entre os dois dispositivos e constitui uma parte específica desta integração.
+
+A descrição dos pinos selecionados, das conexões de alimentação, da montagem e do protocolo de mensagens será apresentada na metodologia e no desenvolvimento. A presente seção delimita o papel da expansão na arquitetura do sistema, sem pressupor que a interligação elétrica, por si só, garanta a comunicação ou o desempenho do seguimento.
