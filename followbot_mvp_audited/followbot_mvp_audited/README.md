@@ -36,8 +36,10 @@ capturar imagem
 
 O pipeline padrão permanece sequencial. Há também um módulo experimental de
 [comunicação micro-ROS em thread](docs/MICRO_ROS.md), executável isoladamente,
-com envio provisório de `(v,w)`. Sua integração ao orquestrador aguarda o contrato
-do firmware da Juca. PID, trackers avançados e otimizações em C++ continuam
+com envio de `(v,w)` em `cmd_vel` usando `Twist`: `linear.x` em m/s e `angular.z`
+em rad/s. Esses campos e unidades estão definidos para a Juca; a integração ao
+orquestrador ainda depende do retorno da comunicação e da calibração do controle.
+PID, trackers avançados e otimizações em C++ continuam
 como evoluções posteriores à validação do protótipo.
 
 
@@ -388,35 +390,22 @@ Todos os ganhos e limites atuais são valores iniciais de calibração, não par
 
 ## 6. Semântica de `v` e `w`
 
-O Python transmite dois `float`:
+O contrato micro-ROS da Juca, confirmado em **30/11/2026**, recebe:
 
 ```text
-linear
-angular
+cmd_vel — geometry_msgs/msg/Twist
+msg.linear.x  = v, em m/s
+msg.angular.z = w, em rad/s
 ```
 
-O núcleo do projeto não impõe a unidade.
+No namespace raiz, o tópico é `/cmd_vel`. O módulo copia as referências nessas
+unidades sem normalizá-las. Uma referência de velocidade não comprova a
+velocidade física atingida pelo carrinho.
 
-Há duas possibilidades a decidir:
-
-### A. Unidades físicas
-
-```text
-v = m/s
-w = rad/s
-```
-
-É a alternativa mais limpa conceitualmente. Para realmente controlar velocidades físicas, o ESP deveria possuir informação da geometria do carrinho e, idealmente, feedback de encoders.
-
-### B. Comandos normalizados
-
-```text
-v e w em uma faixa abstrata, por exemplo [-1, 1]
-```
-
-É mais simples para um protótipo sem encoders, mas não representa velocidade física medida.
-
-Esta decisão ainda está aberta.
+O controlador e os perfis anteriores usam ganhos e limites ainda não calibrados;
+seus números não passam automaticamente a ser velocidades físicas validadas.
+A calibração da saída em m/s e rad/s, os sinais de movimento e os limites do
+carrinho devem acompanhar a futura integração com o módulo micro-ROS.
 
 ## 7. Comunicação serial
 
@@ -616,7 +605,7 @@ Pendente ou dependente do hardware:
 
 - confirmar Raspberry Pi Zero exato;
 - benchmark real da IA;
-- decidir unidades de `v/w`;
+- calibrar a saída do controlador para o contrato micro-ROS em m/s e rad/s;
 - implementar acionamento dos motores no ESP;
 - definir geometria do carrinho;
 - definir encoders ou controle aberto;

@@ -41,8 +41,10 @@ Câmera
 A versão atual executa esse fluxo de forma **sequencial e síncrona**. Desde
 23/11/2026, existe um módulo experimental de [micro-ROS em thread](docs/MICRO_ROS.md),
 isolado do pipeline, para preparar a comunicação com o firmware existente da
-Juca. Tópicos, mensagens, unidades e retorno desse firmware ainda precisam ser
-confirmados antes da integração. Controle distribuído e otimizações de baixo
+Juca. Em 30/11/2026, foram definidos tópico `cmd_vel`, mensagem `geometry_msgs/msg/Twist`,
+`linear.x` em m/s e `angular.z` em rad/s. Permanecem pendentes a conferência de
+QoS, cadência, watchdog, limites/sinais de movimento e retorno, além da calibração
+do controlador e da integração ao pipeline. Controle distribuído e otimizações de baixo
 nível continuam dependentes de validação e medições.
 
 ---
@@ -561,16 +563,18 @@ v = referência linear
 w = referência angular
 ```
 
-No MVP em malha aberta, eles devem ser tratados como **referências abstratas calibráveis**, não como velocidades físicas garantidas.
-
-No futuro, com encoders e geometria conhecida, o contrato poderia migrar para:
+O contrato micro-ROS da Juca, definido em 30/11/2026, usa `geometry_msgs/msg/Twist`
+no tópico `cmd_vel` (`/cmd_vel` no namespace raiz):
 
 ```text
-v em m/s
-w em rad/s
+msg.linear.x = v em m/s
+msg.angular.z = w em rad/s
 ```
 
-sem exigir alteração do protocolo serial.
+Essas são unidades das referências solicitadas; não representam medição nem
+garantia da velocidade atingida. O controlador e os perfis anteriores mantêm
+ganhos e limites ainda não calibrados. Sua adaptação para gerar referências em
+m/s e rad/s deve ser validada antes da integração ao módulo micro-ROS.
 
 Para o carrinho diferencial, uma eventual conversão física seria:
 
@@ -579,7 +583,9 @@ v_left  = v - w * wheel_base / 2
 v_right = v + w * wheel_base / 2
 ```
 
-Mas, na configuração atual sem feedback, o ESP32 pode simplesmente mapear as referências para o comando já utilizado pelo subsistema de motores.
+A conversão dessas referências em acionamento dos motores pertence ao firmware
+da Juca. Seu comportamento físico e eventual realimentação precisam ser
+conferidos no código e nos ensaios do carrinho.
 
 ---
 

@@ -47,8 +47,10 @@ porta, preservando o contrato `CommunicationLink` e o restante do pipeline.
 
 O módulo experimental [MicroRosCommunication](docs/MICRO_ROS.md) publica `(v,w)`
 em ROS 2 por uma thread própria. Um micro-ROS Agent externo faz a ponte com a
-UART do ESP. Seu contrato inicial usa `Twist` e tópico configurável, ainda
-pendentes de confirmação no firmware. Ele não implementa `CommunicationLink`
+UART do ESP. O contrato da Juca usa `cmd_vel` (`/cmd_vel` no namespace raiz) e
+`geometry_msgs/msg/Twist`, com `linear.x` em m/s e `angular.z` em rad/s.
+Tópico, tipo e unidades estão definidos; QoS, cadência, watchdog e retorno
+ainda precisam de conferência no firmware e de integração. Ele não implementa `CommunicationLink`
 nem substitui os perfis existentes: publicação local não equivale ao ACK
 exigido pelo orquestrador.
 

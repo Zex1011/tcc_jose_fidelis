@@ -62,16 +62,23 @@ duas rodas motrizes + um ponto/roda de apoio
 
 A cinemática é compatível com acionamento diferencial.
 
-## 6. Semântica de `v` e `w` — DECISÃO DE MVP
+## 6. Semântica de `v` e `w` — CONTRATO MICRO-ROS DEFINIDO
 
-No MVP em malha aberta, tratar:
+Contrato da Juca definido em **30/11/2026**:
 
 ```text
-v = referência linear abstrata/calibrável
-w = referência angular abstrata/calibrável
+cmd_vel — geometry_msgs/msg/Twist
+msg.linear.x = v em m/s
+msg.angular.z = w em rad/s
 ```
 
-Não assumir que os valores são m/s e rad/s medidos. O protocolo permite migrar para unidades físicas futuramente sem alteração estrutural.
+No namespace raiz, o tópico é `/cmd_vel`. As referências solicitadas não são
+velocidades medidas. O controlador e os perfis anteriores usam ganhos e limites
+ainda não calibrados; adequá-los às unidades físicas continua pendente.
+
+Também permanecem pendentes a conferência dos sinais e limites físicos, QoS,
+cadência de comandos, watchdog e retorno do firmware, além da integração ao
+orquestrador. Publicação local não representa ACK. Veja [MICRO_ROS.md](docs/MICRO_ROS.md).
 
 ## 7. Encoders — FORA DO REQUISITO ATUAL
 

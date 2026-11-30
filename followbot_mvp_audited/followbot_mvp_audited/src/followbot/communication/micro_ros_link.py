@@ -1,7 +1,9 @@
 """ROS 2 publisher for an ESP reached through an external micro-ROS Agent.
 
-Provisional contract: geometry_msgs/Twist on /cmd_vel (v=linear.x,
-w=angular.z). Confirm topic, type, units and QoS against the Juca firmware.
+Juca command contract: geometry_msgs/msg/Twist on /cmd_vel (cmd_vel in the
+root namespace). linear.x is linear velocity in m/s; angular.z is angular
+velocity in rad/s. Values are passed through without scaling or conversion.
+Firmware QoS, command cadence, limits and feedback still need validation.
 This is not a CommunicationLink backend: local publication is not an ACK.
 """
 from __future__ import annotations
@@ -75,6 +77,7 @@ class _RosPublisher:
         return self._publisher.get_subscription_count()
 
     def publish(self, linear: float, angular: float) -> None:
+        """Publish SI velocity references: linear in m/s, angular in rad/s."""
         message = self._message_type()
         message.linear.x = linear
         message.angular.z = angular
@@ -88,7 +91,9 @@ class _RosPublisher:
 
 
 class MicroRosCommunication:
-    """Publish (v, w) from a dedicated ROS thread, without opening the UART.
+    """Publish (v in m/s, w in rad/s) from a dedicated ROS thread.
+
+    The default topic is /cmd_vel; the external micro-ROS Agent owns the UART.
 
     send_velocity() is nonblocking. Its Future completes when publish() returns,
     not when the ESP receives/applies the command. Only the latest waiting
@@ -139,7 +144,12 @@ class MicroRosCommunication:
             command.future.set_exception(error)
 
     def send_velocity(self, linear: float, angular: float) -> Future[None]:
-        """Queue a fresh command. Future.result() confirms local publication only."""
+        """Queue linear velocity (m/s) and angular velocity (rad/s).
+
+        Values must already use these units: this method does not convert
+        normalized controller outputs, centimetres/s or degrees/s.
+        Future.result() confirms local publication only, not measured speed.
+        """
         linear, angular = float(linear), float(angular)
         if not math.isfinite(linear) or not math.isfinite(angular):
             raise ValueError("As velocidades devem ser finitas.")
@@ -229,11 +239,15 @@ class MicroRosCommunication:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Publica (v,w) via ROS 2/micro-ROS; padrão: STOP.")
-    parser.add_argument("--topic", default="/cmd_vel")
+    parser = argparse.ArgumentParser(
+        description="Publica Twist via ROS 2/micro-ROS: v em m/s, w em rad/s; padrão: STOP.",
+    )
+    parser.add_argument("--topic", default="/cmd_vel", help="Tópico de velocidade da Juca (padrão: /cmd_vel).")
     parser.add_argument("--domain-id", type=int, default=None)
-    parser.add_argument("--linear", type=float, default=0.0)
-    parser.add_argument("--angular", type=float, default=0.0)
+    parser.add_argument("--linear", type=float, default=0.0, metavar="M_S",
+                        help="Velocidade linear em metros por segundo; campo Twist.linear.x.")
+    parser.add_argument("--angular", type=float, default=0.0, metavar="RAD_S",
+                        help="Velocidade angular em radianos por segundo; campo Twist.angular.z.")
     parser.add_argument("--timeout", type=float, default=3.0,
                         help="Validade do comando enquanto espera descoberta/publicação, em segundos.")
     args = parser.parse_args(argv)

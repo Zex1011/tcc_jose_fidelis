@@ -1,10 +1,14 @@
-# Comunicação provisória com a Juca por micro-ROS
+# Comunicação com a Juca por micro-ROS
 
 O módulo [micro_ros_link.py](../src/followbot/communication/micro_ros_link.py)
 implementa `MicroRosCommunication`: envio de velocidade linear e angular em
-uma thread dedicada. A Juca já dispõe de firmware micro-ROS; seu tópico,
-tipo de mensagem, unidades e retorno ainda precisam ser conferidos no código
-desse firmware. **`/cmd_vel` e `geometry_msgs/msg/Twist` são escolhas provisórias.**
+uma thread dedicada. A Juca já dispõe de firmware micro-ROS. O contrato de
+comandos foi confirmado em **30/11/2026**: tópico **`cmd_vel`**, mensagem
+**`geometry_msgs/msg/Twist`**, `linear.x` em **m/s** e `angular.z` em **rad/s**.
+O módulo usa `/cmd_vel`, nome absoluto desse tópico no namespace raiz. Se o
+firmware estiver em um namespace próprio, configurar `topic` com o nome completo
+mostrado por `ros2 topic list -t`. Essa distinção segue as
+[regras de nomes do ROS 2](https://design.ros2.org/articles/topic_and_service_names.html#namespaces).
 
 ## Onde cada parte executa
 
@@ -26,14 +30,14 @@ devem corresponder à UART configurada no firmware. O exemplo serial textual
 `esp32_velocity_receiver.ino` é outro protocolo e não representa o firmware
 micro-ROS existente na Juca.
 
-## Contrato provisório e API
+## Contrato de comandos e API
 
-| Item | Implementação inicial |
+| Item | Valor / comportamento |
 |---|---|
 | Tópico | `/cmd_vel`, configurável em `topic` |
 | Mensagem | `geometry_msgs/msg/Twist` |
-| Velocidade linear `v` | `linear.x` |
-| Velocidade angular `w` | `angular.z` |
+| Velocidade linear `v` | `linear.x`, em metros por segundo (m/s) |
+| Velocidade angular `w` | `angular.z`, em radianos por segundo (rad/s) |
 | Demais eixos | Zero |
 | QoS | Reliable, Volatile, KeepLast com profundidade 1 |
 | Validade na fila e lifespan DDS | `command_timeout_s`, padrão 0,5 s |
@@ -42,9 +46,15 @@ micro-ROS existente na Juca.
 
 [`Twist`](https://github.com/ros2/common_interfaces/blob/jazzy/geometry_msgs/msg/Twist.msg)
 possui vetores de velocidade linear e angular. Os valores recebidos pela API
-são copiados sem conversão ou calibração. As unidades, o sentido de giro, os
-limites e a interpretação desses campos devem ser confirmados no firmware;
-o controlador atual do FollowBot ainda usa referências abstratas/calibráveis.
+são copiados sem conversão ou calibração: `send_velocity(0.2, 0.5)` solicita
+**0,2 m/s** e **0,5 rad/s**. Não fornecer valores normalizados, cm/s ou graus/s
+como se já estivessem nessas unidades. O comando é uma referência solicitada,
+não uma medição da velocidade real das rodas ou do carrinho.
+
+Sentido físico de giro, limites, QoS, frequência esperada, watchdog e retorno
+continuam pendentes de validação com a Juca. Os ganhos e limites do controlador
+visual existente também precisam ser adequados a m/s e rad/s antes da integração;
+confirmar as unidades do transporte não calibra automaticamente esse controlador.
 
 ```python
 from followbot.communication import MicroRosCommunication
@@ -114,14 +124,15 @@ Em outro terminal com o ambiente ROS e o FollowBot disponíveis:
 ```bash
 source /opt/ros/jazzy/setup.bash
 ros2 topic list -t
-ros2 topic info /cmd_vel --verbose  # substituir pelo tópico real
+ros2 topic info /cmd_vel --verbose  # conferir tipo, assinantes e QoS da Juca
 python -m followbot.communication.micro_ros_link --topic /cmd_vel --timeout 3
 ```
 
 O comando Python envia somente STOP por padrão. O JSON `published_locally: true`
 informa publicação local; `esp_acknowledged: false` deixa explícito que não há
 confirmação do ESP. Sem assinante até o prazo limite, o teste falha por timeout.
-`--linear`, `--angular` e `--domain-id` também estão disponíveis; o programa
+`--linear` recebe m/s e `--angular` recebe rad/s; `--domain-id` seleciona o
+domínio ROS. O programa
 tenta STOP logo ao sair, portanto esse CLI não é um ensaio de movimento contínuo.
 
 Para inspecionar apenas o mapeamento ROS, é possível abrir
@@ -138,11 +149,11 @@ contrato exige informação de ACK, que não está definida para o firmware rece
 Os perfis `serial` e `mock` e o orquestrador sequencial permanecem disponíveis.
 Não selecionar `backend = "micro_ros"` nos TOMLs nesta etapa.
 
-Quando o contrato da Juca estiver disponível, conferir tópico, mensagem, QoS,
-unidades, domínio, UART, baudrate, frequência de comandos e watchdog. Com isso,
-adaptar o mapeamento de `(v,w)` e definir o retorno da comunicação antes de
-integrá-la ao orquestrador. Nenhum firmware foi gravado nem ensaio com motores
-foi executado para validar este módulo.
+Tópico, tipo e unidades de comando já estão definidos. Para integrar ao
+orquestrador, falta conferir QoS, domínio/namespace, UART, baudrate, limites,
+frequência de comandos e watchdog, adequar os ganhos do controlador às unidades
+físicas e definir o retorno da comunicação. Nenhum firmware foi gravado nem
+ensaio com motores foi executado para validar este módulo.
 
 ## Verificação no Raspberry — 23/11/2026
 
